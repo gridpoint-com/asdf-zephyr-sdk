@@ -19,6 +19,14 @@ download_toolchain() {
   local platform=$(get_platform)
   local url="${GH_REPO}/releases/download/v${version}/zephyr-sdk-${version}_${platform}-${arch}.tar.xz"
 
+  # new filename scheme starting with 1.0.0
+  local minimum="1.0.0"
+  local greater="$(printf '%s\n%s\n' ${version} ${minimum} | sort -V | head -1)"
+  echo "greater is ${greater}"
+  if [ "${greater}" = "${minimum}" ]; then
+    url="${GH_REPO}/releases/download/v${version}/zephyr-sdk-${version}_${platform}-${arch}_gnu.tar.xz"
+  fi
+
   info "Downloading version ${version} from ${url}"
   download $url $destination \
     || fail "Unable to download $(basename $url)"

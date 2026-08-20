@@ -22,8 +22,8 @@ maybe_install_hosttools() {
 
   if [[ $platform == "linux" ]]; then
     tar -xf $source -C $destination
-    $destination/zephyr-sdk-$arch-hosttools-standalone-0.9.sh -y -d $destination &> /dev/null
-    rm $destination/zephyr-sdk-$arch-hosttools-standalone-0.9.sh
+    $destination/zephyr-sdk-$arch-hosttools-standalone-*.sh -y -d $destination &> /dev/null
+    rm $destination/zephyr-sdk-$arch-hosttools-standalone-*.sh
   fi
 }
 
